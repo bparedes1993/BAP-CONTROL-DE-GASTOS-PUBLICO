@@ -1,16 +1,29 @@
 {
   "name": "bap-control-de-gastos",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "scripts": {
-    "test": "node backup-crypto.test.mjs && node finance-model.test.js && node installments.test.js && node warnings.test.js && node card-cycles.test.js && node currencies.test.js && node commercial.test.mjs && node commercial-onboarding.test.mjs && node currencies-checkout.test.mjs && node sync-and-admin.test.mjs && node sync-client.test.mjs && node access-ui.test.mjs"
+    "dev": "vite --config web/vite.config.mts",
+    "build": "tsc -p web/tsconfig.json --noEmit && vite build --config web/vite.config.mts && node web/scripts/postbuild.mjs",
+    "preview": "vite preview --config web/vite.config.mts",
+    "typecheck": "tsc -p web/tsconfig.json --noEmit",
+    "test": "node backup-crypto.test.mjs && node trial.test.mjs && node finance-model.test.js && node installments.test.js && node warnings.test.js && node card-cycles.test.js && node currencies.test.js && node commercial.test.mjs && node commercial-onboarding.test.mjs && node currencies-checkout.test.mjs && node sync-and-admin.test.mjs && node sync-client.test.mjs && node access-ui.test.mjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.5.8",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
     "fake-indexeddb": "6.2.2",
-    "jsdom": "26.1.0"
+    "jsdom": "26.1.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource-variable/plus-jakarta-sans": "5.3.0",
+    "@supabase/supabase-js": "2.120.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }
-
-
-

@@ -1,4 +1,65 @@
-# BAP Gastos y Finanzas
+# BAP Gastos v3
+
+App web instalable (PWA) para controlar gastos, ingresos, tarjetas y deudas en soles y dólares, con sincronización entre celular y computadora, escáner de boletas, reportes PDF/Excel, respaldos cifrados y planes de pago con **prueba gratis de 14 días**.
+
+- **Frontend:** React 19 + TypeScript + Vite (`web/`). Página de venta en `#/`, aplicación en `#/app`, demo con datos ficticios en `?demo=1#/app`.
+- **Backend:** Supabase (Postgres + Auth + Realtime) con RLS, MFA para administración y validación en servidor (archivos `*.sql`).
+- **Lógica compartida y probada:** `finance-model.js`, `sync-client.js`, `backup-crypto.js`, `xlsx.js` se reutilizan sin cambios desde la v2.
+- **Compatibilidad:** misma base IndexedDB, mismas tablas y mismo protocolo de sincronización. Los datos locales y en la nube de la v2 se conservan al actualizar.
+- **Versión clásica:** la v2 sigue disponible en `/clasico/` durante la transición.
+
+## Desarrollo
+
+```bash
+npm ci
+npm run dev        # http://localhost:5173
+npm test           # 13 suites: modelo financiero, sincronización, seguridad SQL (PGlite), prueba gratis
+npm run build      # genera dist/ (app, service worker, _headers, /clasico/)
+```
+
+## Publicar (Cloudflare Workers)
+
+1. **Base de datos (una sola vez):** en Supabase → SQL Editor, ejecutar `trial.sql` (después de las migraciones existentes). Activa la prueba de 14 días por correo verificado y fija precios de lanzamiento (S/ 9.90 mensual, S/ 79 anual) solo si estaban vacíos. Es idempotente y no toca pagos ni accesos existentes.
+2. **Cloudflare → Workers & Pages → bap-control-de-gastos-publico → Settings → Build:**
+   - Build command: `npm ci && npm run build`
+   - Deploy command: `npx wrangler deploy` (usa `wrangler.jsonc`, que publica `dist/`)
+3. **Supabase → Authentication → URL Configuration:** mantener la URL actual y agregar `https://bap-control-de-gastos-publico.brparedes1993.workers.dev/clasico/` si se usará la versión clásica.
+4. **Plantilla de correo:** el acceso por correo acepta código de 6 dígitos o enlace; la plantilla debe incluir `{{ .Token }}`.
+5. Probar con una cuenta descartable: registro → prueba de 14 días → registrar gasto → solicitar plan → aprobar desde Administración con MFA.
+
+`config.js` contiene solo la URL y la clave publicable de Supabase. Opcional: `supportWhatsApp: "51XXXXXXXXX"`. **Nunca** colocar `service_role`, claves SMTP ni secretos en el repositorio.
+
+## Modelo comercial
+
+| | Precio | Notas |
+|---|---|---|
+| Prueba | S/ 0 · 14 días | Automática al verificar el correo, una vez por correo (aplicada en el servidor). |
+| Mensual | S/ 9.90 · 30 días | Pago por Yape, Plin o transferencia; aprobación manual con MFA. |
+| Anual | S/ 79 · 365 días | ~33% de ahorro. |
+
+Al terminar la prueba o el plan, la cuenta conserva lectura y exportación; nunca se borran datos por falta de pago. Los precios públicos de la página de venta están en `web/src/lib/pricing.ts`; los de cobro, en la tabla `bap_plans` (editables desde Administración).
+
+## Estructura
+
+```
+web/src/lib/engine.ts       motor de datos: IndexedDB, sincronización, acceso, respaldos
+web/src/views/              Landing, Dashboard, Movements, Finance, Reports, Account, Admin, Terms
+web/src/components/         Shell, ExpenseEditor (foto + OCR), FinanceForm, AuthDialog, UI
+web/scripts/postbuild.mjs   service worker, cabeceras CSP, versión clásica
+trial.sql / trial.test.mjs  prueba gratuita en servidor y sus pruebas
+```
+
+## Pendientes antes de vender a escala
+
+- Completar razón social/RUC y revisar con un abogado `Términos` (`web/src/views/Terms.tsx`) y `privacy.html` (Ley 29733).
+- SMTP de producción en Supabase para el acceso por correo.
+- Dominio propio (p. ej. `bapgastos.pe`) en lugar de `workers.dev`.
+- Configurar Yape/Plin/transferencia en Administración → Medios de cobro.
+- Emisión de comprobantes (boleta electrónica) según tu régimen tributario.
+
+---
+
+# Historial v2
 
 Aplicación web adaptable e instalable para registrar gastos desde celular y computadora.
 
