@@ -7,7 +7,8 @@
     "build": "tsc -p web/tsconfig.json --noEmit && vite build --config web/vite.config.mts && node web/scripts/postbuild.mjs",
     "preview": "vite preview --config web/vite.config.mts",
     "typecheck": "tsc -p web/tsconfig.json --noEmit",
-    "test": "node backup-crypto.test.mjs && node trial.test.mjs && node finance-model.test.js && node installments.test.js && node warnings.test.js && node card-cycles.test.js && node currencies.test.js && node commercial.test.mjs && node commercial-onboarding.test.mjs && node currencies-checkout.test.mjs && node sync-and-admin.test.mjs && node sync-client.test.mjs && node access-ui.test.mjs"
+    "test": "node backup-crypto.test.mjs && node trial.test.mjs && node advisor.test.mjs && node finance-model.test.js && node installments.test.js && node warnings.test.js && node card-cycles.test.js && node currencies.test.js && node commercial.test.mjs && node commercial-onboarding.test.mjs && node currencies-checkout.test.mjs && node sync-and-admin.test.mjs && node sync-client.test.mjs && node access-ui.test.mjs",
+    "sync:advisor": "cp finance-model.js advisor-model.js supabase/functions/bap-advisor/"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.5.8",

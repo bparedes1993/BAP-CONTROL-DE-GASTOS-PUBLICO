@@ -143,6 +143,7 @@ export function Dashboard({ onAdd, onEdit, onFinance }: { onAdd: () => void; onE
         <section className="card">
           <div className="card-head">
             <h3>Tu guía financiera</h3>
+            <a className="btn link sm" href="#/app/asesor">✦ Ver mi puntaje y plan</a>
           </div>
           <Guide a={a} fmt={fmt} onFinance={onFinance} />
         </section>

@@ -16,11 +16,13 @@ import { Reports } from "./views/Reports";
 import { Account } from "./views/Account";
 import { Admin } from "./views/Admin";
 import { Terms } from "./views/Terms";
+import { Advisor } from "./views/Advisor";
 
 const TITLES: Record<string, string> = {
   "/app": "Inicio",
   "/app/movimientos": "Movimientos",
   "/app/finanzas": "Finanzas",
+  "/app/asesor": "Mi asesor",
   "/app/reportes": "Reportes y respaldos",
   "/app/cuenta": "Mi cuenta",
   "/app/admin": "Administración",
@@ -93,6 +95,9 @@ export function App() {
       break;
     case "/app/finanzas":
       view = <Finance open={openFinance} />;
+      break;
+    case "/app/asesor":
+      view = <Advisor />;
       break;
     case "/app/reportes":
       view = <Reports />;

@@ -46,6 +46,7 @@ export interface Plan {
   days: number;
   price_pen: number | string | null;
   published: boolean;
+  tier?: "basic" | "plus";
   max_expenses?: number;
   max_finance?: number;
 }
@@ -87,4 +88,24 @@ export interface CheckoutMethod {
 export interface CloudUser {
   id: string;
   email?: string;
+}
+
+export interface AiStatus {
+  tier: "plus" | "trial" | "none";
+  enabled: boolean;
+  consent: boolean;
+  month: string;
+  plans_used: number;
+  messages_used: number;
+  plans_limit: number;
+  messages_limit: number;
+}
+export interface AiPlan {
+  id: string;
+  period: string;
+  currency: Currency;
+  content: string;
+  score: number | null;
+  flagged: boolean;
+  created_at: string;
 }

@@ -578,3 +578,80 @@ button.tx:hover { background: var(--surface-2); }
 .card-head { flex-wrap: wrap; }
 .tabs button, .month-nav label span { white-space: nowrap; }
 @media (max-width: 400px) { .month-nav label { font-size: 13.5px; } }
+
+/* ---------- asesor IA ---------- */
+.score-card { display: flex; gap: 28px; align-items: center; }
+.score-ring { --p: 0; --c: var(--brand); width: 150px; height: 150px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--c) calc(var(--p) * 1%), #eef1f6 0); }
+.score-ring > div { width: 118px; height: 118px; border-radius: 50%; background: #fff; display: grid; place-content: center; text-align: center; }
+.score-ring strong { font-family: var(--display); font-size: 40px; line-height: 1; }
+.score-ring small { color: var(--muted); font-size: 12px; }
+.score-ok { --c: var(--brand); } .score-good { --c: #22c55e; } .score-warn { --c: var(--amber); } .score-bad { --c: var(--red); } .score-none { --c: #cbd5e1; }
+.score-main { flex: 1; min-width: 0; display: grid; gap: 12px; }
+.score-main h2 { font-size: 22px; }
+.factors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 18px; }
+.factor { font-size: 13.5px; display: grid; gap: 2px; }
+.factor small { color: var(--muted); font-size: 12px; line-height: 1.35; }
+.advisor-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.advisor-plan { display: grid; gap: 12px; }
+.plan-meta, .plan-history { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ai-loading { display: flex; gap: 12px; align-items: center; padding: 40px 0; color: var(--muted); justify-content: center; }
+.md { line-height: 1.6; color: var(--ink-2); font-size: 15px; }
+.md h2, .md h3, .md h4 { margin: 18px 0 6px; font-size: 17px; color: var(--ink); }
+.md h2:first-child, .md h3:first-child { margin-top: 0; }
+.md p { margin: 6px 0; }
+.md ul, .md ol { margin: 6px 0; padding-left: 22px; }
+.md li { margin: 3px 0; }
+.md blockquote { margin: 10px 0; padding: 10px 14px; background: var(--amber-soft); border-radius: 10px; color: #7a4a00; font-size: 14px; }
+.md-table { overflow-x: auto; margin: 8px 0; }
+.md table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.md th, .md td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+.md th { background: var(--surface-2); font-weight: 650; }
+.advisor-chat { display: grid; grid-template-rows: auto 1fr auto; min-height: 520px; position: sticky; top: 90px; }
+.chat-log { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; max-height: 520px; padding: 4px 2px 10px; }
+.chat-suggest { display: grid; gap: 8px; }
+.chat-suggest .chip { white-space: normal; text-align: left; border-radius: 12px; padding: 10px 12px; }
+.bubble { max-width: 92%; padding: 10px 13px; border-radius: 16px; font-size: 14.5px; line-height: 1.5; }
+.bubble.user { align-self: flex-end; background: var(--navy); color: #fff; border-bottom-right-radius: 5px; }
+.bubble.assistant { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--line); border-bottom-left-radius: 5px; }
+.bubble .md { font-size: 14.5px; }
+.typing { display: flex; gap: 4px; }
+.typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: blink 1s infinite; }
+.typing span:nth-child(2) { animation-delay: .2s; } .typing span:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 50% { opacity: .25; } }
+.chat-input { display: flex; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
+.chat-input input { flex: 1; border: 1px solid #d9dfea; border-radius: 11px; padding: 10px 12px; min-width: 0; }
+.consent { display: grid; gap: 12px; max-width: 720px; }
+.consent ul, .checks { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; }
+.consent li, .checks li { padding-left: 26px; position: relative; line-height: 1.5; }
+.consent li::before, .checks li::before { content: "✓"; position: absolute; left: 4px; color: var(--brand); font-weight: 800; }
+.upsell { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; background: linear-gradient(135deg, #f1ebff, #fff 55%); border-color: #e3d9ff; }
+.upsell > div:first-child { display: grid; gap: 14px; }
+.upsell h2 { font-size: 26px; }
+.upsell-preview { display: flex; flex-direction: column; gap: 10px; }
+.plus-tag { font-size: 12px; font-weight: 700; color: var(--violet); }
+.plan-card.plus { border-color: #d9ccff; background: linear-gradient(180deg, #f6f2ff, #fff); }
+.plan-card.plus.on { border-color: var(--violet); }
+.upgrade { display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap; background: linear-gradient(135deg, #f1ebff, #fff 60%); }
+.pricing { grid-template-columns: repeat(4, 1fr); }
+.ai-section { grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; max-width: 1240px; }
+.ai-copy { display: grid; gap: 18px; justify-items: start; }
+.ai-visual { display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 26px; background: linear-gradient(135deg, #0b1324, #1d2b55); box-shadow: var(--shadow-lg); }
+.ai-visual .bubble.assistant { background: #fff; }
+.ai-visual .bubble.user { background: #8b5cf6; }
+.ai-score { align-self: flex-start; display: flex; gap: 10px; align-items: center; background: rgba(255,255,255,.1); color: #fff; border-radius: 14px; padding: 10px 14px; }
+.ai-score b { font-family: var(--display); font-size: 28px; color: #9ff0c9; }
+.ai-score small { color: #cbd5e1; }
+@media (max-width: 1100px) { .pricing { grid-template-columns: 1fr 1fr; } .factors { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) {
+  .advisor-grid, .upsell, .ai-section { grid-template-columns: 1fr; }
+  .advisor-chat { position: static; min-height: 0; }
+  .pricing { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) { .score-card { flex-direction: column; align-items: stretch; } .score-ring { align-self: center; } .factors { grid-template-columns: 1fr; } }
+@media (max-width: 900px) {
+  .advisor-grid, .upsell, .ai-section { grid-template-columns: minmax(0, 1fr); }
+  .topbar-tools { flex-wrap: nowrap; }
+  .month-nav { min-width: 0; }
+  .month-nav label { padding: 0 4px; }
+}

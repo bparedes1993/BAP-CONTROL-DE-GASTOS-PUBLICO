@@ -5,9 +5,9 @@
  * Los datos locales de la versión anterior se conservan al actualizar.
  */
 import { createClient, type RealtimeChannel, type SupabaseClient } from "@supabase/supabase-js";
-import { Backup, Model as M, Sync, Xlsx, config } from "./legacy";
-import type { AccessSnapshot, CheckoutMethod, CloudUser, Currency, Expense, FinanceData, FinanceKind, FinanceRecord } from "./types";
-import { download, thisMonth, today } from "./format";
+import { Advisor, Backup, Model as M, Sync, Xlsx, config } from "./legacy";
+import type { AccessSnapshot, AiPlan, AiStatus, CheckoutMethod, CloudUser, Currency, Expense, FinanceData, FinanceKind, FinanceRecord } from "./types";
+import { download, monthLabel, thisMonth, today } from "./format";
 import { demoExpenses, demoFinance } from "./demo";
 
 export type Toast = { id: number; text: string; tone: "info" | "ok" | "error" };
@@ -30,6 +30,8 @@ export interface EngineState {
   toasts: Toast[];
   authOpen: boolean;
   checkout: CheckoutMethod[] | null;
+  ai: AiStatus | null;
+  aiPlans: AiPlan[] | null;
 }
 
 const OWNER_KEY = "bap-gastos-owner";
@@ -108,6 +110,8 @@ class Engine {
       toasts: [],
       authOpen: false,
       checkout: null,
+      ai: null,
+      aiPlans: null,
     };
   }
 
@@ -344,7 +348,7 @@ class Engine {
     this.stopRealtime();
     this.registeredUser = null;
     this.autoReadyOwner = null;
-    this.set({ user, access: null, accessError: false, checkout: null, authOpen: user ? false : this.state.authOpen });
+    this.set({ user, access: null, accessError: false, checkout: null, ai: null, aiPlans: null, authOpen: user ? false : this.state.authOpen });
     if (!user) {
       this.set({ financeStatus: "Inicia sesión para sincronizar" });
       return;
@@ -836,6 +840,75 @@ class Engine {
 
   analyze(currency = this.state.currency, period = this.state.period) {
     return M.analyze(this.visibleRecords(), this.myExpenses(), period, today(), currency);
+  }
+
+  // ---------- asesor con IA ----------
+  snapshot(currency = this.state.currency, period = this.state.period) {
+    return Advisor.buildSnapshot({ analysis: this.analyze(currency, period), expenses: this.myExpenses(), period, currency, model: M });
+  }
+
+  async loadAi() {
+    if (this.state.demo) {
+      this.set({
+        ai: { tier: "plus", enabled: true, consent: true, month: thisMonth(), plans_used: 0, messages_used: 0, plans_limit: 8, messages_limit: 150 },
+        aiPlans: this.state.aiPlans || [],
+      });
+      return;
+    }
+    if (!this.cloud || !this.state.user) return;
+    try {
+      const ai = await this.rpc<AiStatus>("bap_ai_status");
+      const { data, error } = await this.cloud
+        .from("bap_ai_plans")
+        .select("id,period,currency,content,score,flagged,created_at")
+        .order("created_at", { ascending: false })
+        .limit(12);
+      if (error) throw error;
+      this.set({ ai, aiPlans: (data as AiPlan[]) || [] });
+    } catch (e) {
+      console.error("AI status", e);
+      this.set({ ai: null, aiPlans: [] });
+    }
+  }
+
+  async aiConsent(accept: boolean) {
+    if (this.state.demo) return;
+    this.set({ ai: await this.rpc<AiStatus>("bap_ai_consent", { p_accept: accept }) });
+  }
+
+  /** Genera el plan del mes o responde una pregunta. En la demo usa el plan de plantilla, sin IA. */
+  async aiAsk(mode: "plan" | "chat", messages: { role: "user" | "assistant"; content: string }[] = []) {
+    const { currency, period } = this.state;
+    if (this.state.demo) {
+      await new Promise((r) => setTimeout(r, 900));
+      const snap = this.snapshot();
+      const content =
+        mode === "plan"
+          ? Advisor.templatePlan(snap, monthLabel(period).toLowerCase())
+          : "En la demo el chat no usa IA real. Con BAP Plus, el asesor responde preguntas como esta usando tus propios ingresos, gastos y deudas.";
+      if (mode === "plan") {
+        const plan: AiPlan = { id: crypto.randomUUID(), period, currency, content, score: snap.score.value, flagged: false, created_at: new Date().toISOString() };
+        this.set({ aiPlans: [plan, ...(this.state.aiPlans || [])] });
+      }
+      return { content, flagged: false };
+    }
+    if (!this.cloud || !this.state.user) throw new AccessError("Inicia sesión para usar el asesor.");
+    if (!navigator.onLine) throw Error("El asesor necesita conexión a internet.");
+    // Sincroniza antes, para que el servidor analice los datos más recientes.
+    await this.syncAll();
+    const { data: sess } = await this.cloud.auth.getSession();
+    const token = sess.session?.access_token;
+    if (!token) throw new AccessError("Tu sesión venció. Vuelve a iniciar sesión.");
+    const r = await fetch(`${config.url}/functions/v1/bap-advisor`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, apikey: config.publishableKey!, "Content-Type": "application/json" },
+      body: JSON.stringify({ mode, currency, period, messages }),
+    });
+    const body = await r.json().catch(() => ({}));
+    if (!r.ok) throw Error(body.error || "El asesor no pudo responder ahora.");
+    if (body.status) this.set({ ai: body.status });
+    if (mode === "plan") await this.loadAi();
+    return body as { content: string; flagged: boolean };
   }
 
   // ---------- exportaciones ----------

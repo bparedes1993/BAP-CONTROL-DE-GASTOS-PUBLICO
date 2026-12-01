@@ -8,6 +8,7 @@ const NAV = [
   { path: "/app", label: "Inicio", icon: "◉" },
   { path: "/app/movimientos", label: "Movimientos", icon: "☰" },
   { path: "/app/finanzas", label: "Finanzas", icon: "◆" },
+  { path: "/app/asesor", label: "Asesor IA", icon: "✦" },
   { path: "/app/reportes", label: "Reportes", icon: "▤" },
   { path: "/app/cuenta", label: "Mi cuenta", icon: "●" },
 ];

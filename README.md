@@ -39,6 +39,15 @@ npm run build      # genera dist/ (app, service worker, _headers, /clasico/)
 
 Al terminar la prueba o el plan, la cuenta conserva lectura y exportación; nunca se borran datos por falta de pago. Los precios públicos de la página de venta están en `web/src/lib/pricing.ts`; los de cobro, en la tabla `bap_plans` (editables desde Administración).
 
+## Asesor con IA (BAP Plus)
+
+- `advisor-model.js`: puntaje de salud financiera (0–100) y resumen del mes, calculados sin IA. El puntaje es gratis para todos.
+- `supabase/functions/bap-advisor/`: Edge Function que valida el nivel Plus o la prueba, el consentimiento y los límites; calcula las cifras con el motor y pide a Claude solo la redacción. Rechaza y reintenta si aparecen montos que no salen de los datos. Nunca recibe correo, fotos, notas ni comercios.
+- `advisor.sql`: planes Plus (S/ 19.90 mensual, S/ 169 anual), límites (Plus: 8 planes y 150 preguntas al mes; prueba: 2 y 20), consentimiento, historial e interruptor para el administrador.
+- Pruebas: `advisor.test.mjs` (Node + PostgreSQL aislado) y `supabase/functions/bap-advisor/advisor_test.ts` (`deno test -A`).
+
+Publicar: aplicar `advisor.sql` en Supabase, desplegar la función `bap-advisor` (verify_jwt desactivado: la función valida la sesión por sí misma) y guardar el secreto `ANTHROPIC_API_KEY` en Supabase → Edge Functions → Secrets. Opcional: `BAP_AI_MODEL` (por defecto `claude-sonnet-5-5`).
+
 ## Estructura
 
 ```

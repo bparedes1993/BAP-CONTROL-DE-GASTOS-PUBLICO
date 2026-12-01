@@ -134,6 +134,18 @@ function Plans() {
   }, [methods.length]);
   if (!a || a.admin_verified) return null;
   const blocked = a.status === "active" && a.ends_at && daysUntil(a.ends_at) > 5;
+  const current = plans.find((p) => p.id === a.plan_id);
+  if (blocked && current?.tier !== "plus" && plans.some((p) => p.tier === "plus"))
+    return (
+      <section className="card upgrade">
+        <div>
+          <span className="eyebrow">✦ BAP PLUS</span>
+          <h3>¿Quieres tu asesor financiero con IA?</h3>
+          <p className="muted">Cambia a Plus y conserva los días que te quedan de tu plan actual.</p>
+        </div>
+        <a className="btn primary" target="_blank" rel="noopener" href={`https://wa.me/${whatsapp()}?text=${encodeURIComponent(`Hola, quiero cambiar mi plan de BAP Gastos a Plus. Mi correo: ${s.user?.email}`)}`}>Cambiar a Plus</a>
+      </section>
+    );
   if (blocked || a.status === "suspended" || a.status === "rejected") return null;
   const chosen = plans.find((p) => p.id === plan);
   const m = methods.find((x) => x.method === method);
@@ -154,7 +166,7 @@ function Plans() {
       </div>
       <div className="plan-grid">
         {plans.map((p) => (
-          <PlanCard key={p.id} p={p} monthly={monthly} selected={plan === p.id} onSelect={() => setPlan(p.id)} />
+          <PlanCard key={p.id} p={p} monthly={monthly} plusMonthly={plans.find((x) => x.id === "plus_monthly")} selected={plan === p.id} onSelect={() => setPlan(p.id)} />
         ))}
       </div>
       {chosen && (
@@ -200,13 +212,15 @@ function Plans() {
   );
 }
 
-function PlanCard({ p, monthly, selected, onSelect }: { p: Plan; monthly?: Plan; selected: boolean; onSelect: () => void }) {
+function PlanCard({ p, monthly, plusMonthly, selected, onSelect }: { p: Plan; monthly?: Plan; plusMonthly?: Plan; selected: boolean; onSelect: () => void }) {
   const price = p.price_pen == null ? null : Number(p.price_pen);
   const perMonth = price != null ? price / (p.days / 30) : null;
-  const saving = monthly?.price_pen && perMonth != null && p.id !== monthly.id ? Math.round((1 - perMonth / Number(monthly.price_pen)) * 100) : 0;
+  const base = p.tier === "plus" ? plusMonthly : monthly;
+  const saving = base?.price_pen && perMonth != null && p.id !== base.id ? Math.round((1 - perMonth / Number(base.price_pen)) * 100) : 0;
   return (
-    <button type="button" className={"plan-card" + (selected ? " on" : "")} onClick={onSelect} aria-pressed={selected}>
+    <button type="button" className={"plan-card" + (selected ? " on" : "") + (p.tier === "plus" ? " plus" : "")} onClick={onSelect} aria-pressed={selected}>
       {saving > 0 && <span className="badge">Ahorra {saving}%</span>}
+      {p.tier === "plus" && <span className="plus-tag">✦ Incluye Asesor IA</span>}
       <b>{p.name}</b>
       <strong>{price != null ? pen(price) : "Consultar"}</strong>
       <small>{p.days} días{perMonth != null && p.days > 31 ? ` · ${pen(perMonth)}/mes` : ""}</small>
@@ -283,6 +297,7 @@ function Profile() {
         {installPrompt && (
           <button className="btn ghost sm" onClick={() => { installPrompt.prompt(); installPrompt = null; }}>📲 Instalar app</button>
         )}
+        <a className="btn ghost sm" href="#/app/reportes">Reportes y respaldos</a>
         <button className="btn ghost sm" onClick={signOut}>Cerrar sesión</button>
         {config.accountDeletion && <button className="btn danger-ghost sm" onClick={del}>Eliminar cuenta</button>}
       </div>

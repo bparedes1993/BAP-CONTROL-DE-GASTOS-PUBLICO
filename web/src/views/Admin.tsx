@@ -252,6 +252,13 @@ function PlansAdmin({ plans, enforcement, reload }: { plans: Plan[]; enforcement
         <button className="btn ghost sm" onClick={() => attempt(() => engine.rpc("bap_admin_trial_days", { p_days: Number(trialDays) }), "Prueba actualizada.")}>Guardar</button>
       </div>
       <hr />
+      <h3>Asesor con IA (Plus)</h3>
+      <p className="muted small">Pausa el asesor si necesitas controlar costos o hacer mantenimiento. Los planes ya generados se conservan.</p>
+      <div className="row gap">
+        <button className="btn ghost sm" onClick={() => attempt(() => engine.rpc("bap_admin_ai_enabled", { p_enabled: true }), "Asesor activado.")}>Activar asesor</button>
+        <button className="btn ghost sm" onClick={() => attempt(() => engine.rpc("bap_admin_ai_enabled", { p_enabled: false }), "Asesor pausado.")}>Pausar asesor</button>
+      </div>
+      <hr />
       <h3>Control comercial</h3>
       <p className="muted">{enforcement ? "Activo: solo cuentas con prueba o plan vigente pueden registrar cambios." : "Inactivo: todas las cuentas verificadas pueden registrar."}</p>
       {!enforcement && (
