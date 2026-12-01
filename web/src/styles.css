@@ -655,3 +655,5 @@ button.tx:hover { background: var(--surface-2); }
   .month-nav { min-width: 0; }
   .month-nav label { padding: 0 4px; }
 }
+.pricing.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .pricing.three { grid-template-columns: 1fr; } }

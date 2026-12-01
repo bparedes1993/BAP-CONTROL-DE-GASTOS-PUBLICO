@@ -1,9 +1,9 @@
 // Generado por web/scripts/postbuild.mjs
-const CACHE = "bap-v3-f1e662a7679e";
+const CACHE = "bap-v3-fc5aa8b17bb5";
 const ASSETS = [
  "./",
- "./assets/index-CY3F1yPY.css",
- "./assets/index-wtXScdHf.js",
+ "./assets/index-CEpJvM5x.js",
+ "./assets/index-CyzjvWfR.css",
  "./assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
  "./assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
  "./assets/plus-jakarta-sans-latin-ext-wght-normal-DmpS2jIq.woff2",

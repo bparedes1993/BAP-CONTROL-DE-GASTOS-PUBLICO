@@ -74,5 +74,6 @@ export interface CloudConfig {
   googleLoginEnabled?: boolean;
   supportWhatsApp?: string;
   supportEmail?: string;
+  aiAdvisor?: boolean;
 }
 export const config: CloudConfig = w.BAP_CLOUD_CONFIG || {};

@@ -46,7 +46,9 @@ Al terminar la prueba o el plan, la cuenta conserva lectura y exportación; nunc
 - `advisor.sql`: planes Plus (S/ 19.90 mensual, S/ 169 anual), límites (Plus: 8 planes y 150 preguntas al mes; prueba: 2 y 20), consentimiento, historial e interruptor para el administrador.
 - Pruebas: `advisor.test.mjs` (Node + PostgreSQL aislado) y `supabase/functions/bap-advisor/advisor_test.ts` (`deno test -A`).
 
-Publicar: aplicar `advisor.sql` en Supabase, desplegar la función `bap-advisor` (verify_jwt desactivado: la función valida la sesión por sí misma) y guardar el secreto `ANTHROPIC_API_KEY` en Supabase → Edge Functions → Secrets. Opcional: `BAP_AI_MODEL` (por defecto `claude-sonnet-5-5`).
+**Estado actual (01/12/2026): en pausa.** Para activarlo: guardar `ANTHROPIC_API_KEY` en Supabase, poner `aiAdvisor: true` en `config.js` (y `npm run build`), publicar los planes Plus (`update bap_plans set published=true where tier='plus'`) y activar el asesor en Administración → Planes y prueba.
+
+Publicar desde cero: aplicar `advisor.sql` en Supabase, desplegar la función `bap-advisor` (verify_jwt desactivado: la función valida la sesión por sí misma) y guardar el secreto `ANTHROPIC_API_KEY` en Supabase → Edge Functions → Secrets. Opcional: `BAP_AI_MODEL` (por defecto `claude-sonnet-5-5`).
 
 ## Estructura
 

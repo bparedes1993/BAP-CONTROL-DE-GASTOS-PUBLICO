@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { PRICING, annualMonthly, annualSaving } from "../lib/pricing";
+import { PRICING, annualMonthly, annualSaving, plusEnabled } from "../lib/pricing";
 import { pen } from "../lib/format";
 import { engine } from "../lib/engine";
 import { config } from "../lib/legacy";
@@ -25,6 +25,7 @@ const FAQ = [
 ];
 
 export function Landing() {
+  const plus = plusEnabled();
   const [open, setOpen] = useState<number | null>(0);
   const start = () => {
     location.hash = "#/app";
@@ -97,7 +98,7 @@ export function Landing() {
         </div>
       </section>
 
-      <section className="l-section ai-section">
+      {plus && (<section className="l-section ai-section">
         <div className="ai-copy">
           <span className="eyebrow">✦ NUEVO · BAP PLUS</span>
           <h2>Tu asesor financiero personal, con inteligencia artificial</h2>
@@ -119,7 +120,7 @@ export function Landing() {
           <div className="bubble user">¿Me alcanza para un celular de S/ 1,500 en cuotas?</div>
           <div className="bubble assistant">Te alcanza, pero tu Visa cobra 64.5% TEA. Mejor separa S/ 500 al mes y cómpralo al contado en marzo.</div>
         </div>
-      </section>
+      </section>)}
 
       <section className="l-section steps-wrap">
         <span className="eyebrow center">ASÍ DE SIMPLE</span>
@@ -134,8 +135,8 @@ export function Landing() {
       <section className="l-section" id="precios">
         <span className="eyebrow center">PRECIOS CLAROS</span>
         <h2 className="center">Menos que un café al mes</h2>
-        <p className="center muted l-sub">Control completo en todos los planes; el asesor con IA en Plus. Sin cobros automáticos.</p>
-        <div className="pricing">
+        <p className="center muted l-sub">{plus ? "Control completo en todos los planes; el asesor con IA en Plus." : "Todas las funciones en todos los planes."} Sin cobros automáticos.</p>
+        <div className={"pricing" + (plus ? "" : " three")}>
           <article className="price-card">
             <h3>Prueba gratis</h3>
             <div className="price"><strong>S/ 0</strong><span>{PRICING.trialDays} días</span></div>
@@ -148,20 +149,20 @@ export function Landing() {
             <ul><li>Gastos, ingresos y deudas</li><li>Sincronización ilimitada</li><li>Escáner de boletas</li><li>Reportes PDF y Excel</li></ul>
             <button className="btn ghost block" onClick={start}>Elegir mensual</button>
           </article>
-          <article className="price-card">
+          <article className={"price-card" + (plus ? "" : " featured")}>
             <span className="badge">Ahorra {annualSaving}%</span>
             <h3>Anual</h3>
             <div className="price"><strong>{pen(PRICING.annual)}</strong><span>por año · {pen(annualMonthly)}/mes</span></div>
             <ul><li>Todo lo del plan mensual</li><li>Paga una vez al año</li><li>Soporte prioritario por WhatsApp</li></ul>
-            <button className="btn ghost block" onClick={start}>Elegir anual</button>
+            <button className={"btn block " + (plus ? "ghost" : "primary")} onClick={start}>Elegir anual</button>
           </article>
-          <article className="price-card featured">
+          {plus && <article className="price-card featured">
             <span className="badge">✦ Con IA</span>
             <h3>Plus</h3>
             <div className="price"><strong>{pen(PRICING.plusMonthly)}</strong><span>por mes · o {pen(PRICING.plusAnnual)} al año</span></div>
             <ul><li>Todo lo del plan anual</li><li>Asesor financiero con IA</li><li>Plan mensual personalizado</li><li>Chat “Pregúntale a BAP”</li></ul>
             <button className="btn primary block" onClick={start}>Elegir Plus</button>
-          </article>
+          </article>}
         </div>
         <p className="center muted small">Pagos en soles con Yape, Plin o transferencia bancaria.</p>
       </section>
@@ -170,7 +171,7 @@ export function Landing() {
         <span className="eyebrow center">PREGUNTAS FRECUENTES</span>
         <h2 className="center">¿Tienes dudas?</h2>
         <div className="faq">
-          {FAQ.map(([q, a], i) => (
+          {FAQ.filter(([q]) => plus || !q.includes("asesor con IA")).map(([q, a], i) => (
             <div key={q} className={"faq-item" + (open === i ? " open" : "")}>
               <button onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i}>
                 {q}

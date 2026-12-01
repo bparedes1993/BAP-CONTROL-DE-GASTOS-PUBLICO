@@ -8,5 +8,7 @@ export const PRICING = {
   plusMonthly: 19.9,
   plusAnnual: 169,
 };
+/** BAP Plus (asesor con IA) visible solo si config.js tiene aiAdvisor: true. */
+export const plusEnabled = () => !!(window as unknown as { BAP_CLOUD_CONFIG?: { aiAdvisor?: boolean } }).BAP_CLOUD_CONFIG?.aiAdvisor;
 export const annualMonthly = Math.round((PRICING.annual / 12) * 100) / 100;
 export const annualSaving = Math.round((1 - PRICING.annual / (PRICING.monthly * 12)) * 100);

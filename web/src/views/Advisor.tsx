@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AccessError, engine } from "../lib/engine";
 import { useEngine } from "../lib/hooks";
 import { dateLabel, money, monthLabel } from "../lib/format";
-import { PRICING } from "../lib/pricing";
+import { PRICING, plusEnabled } from "../lib/pricing";
 import { pen } from "../lib/format";
 import { Markdown } from "../components/Markdown";
 import { Empty } from "../components/ui";
@@ -32,7 +32,7 @@ export function Advisor() {
   return (
     <div className="stack">
       {snap && <ScoreCard snap={snap} />}
-      <AiPanel />
+      {plusEnabled() ? <AiPanel /> : <ScoreTips snap={snap} />}
     </div>
   );
 }
@@ -257,6 +257,35 @@ function Upsell() {
         <div className="bubble user">¿Me alcanza para un celular en cuotas?</div>
         <div className="bubble assistant">Hoy no te conviene: tu tarjeta cobra 64.5% TEA…</div>
       </div>
+    </section>
+  );
+}
+
+// Sin asesor con IA: recomendaciones automáticas según los factores más débiles del puntaje.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function ScoreTips({ snap }: { snap: any }) {
+  if (!snap) return null;
+  const TIPS: Record<string, string> = {
+    flow: "Revisa tus gastos no esenciales y define un presupuesto mensual en Finanzas → Mi plan.",
+    debt: "Prioriza pagar la deuda con mayor TEA y evita nuevas compras en cuotas hasta bajar tu carga.",
+    emergency: "Separa un monto fijo cada mes hasta juntar 3 meses de gastos esenciales.",
+    late: "Ponte al día con los pagos vencidos antes de cualquier otro abono.",
+    cards: "Intenta usar menos del 30% de la línea de tus tarjetas.",
+    data: "Completa tu presupuesto, ingresos y deudas para que el puntaje sea exacto.",
+  };
+  const weak = [...snap.score.factors].filter((f: { points: number; max: number }) => f.points < f.max).sort((a: { points: number; max: number }, b: { points: number; max: number }) => a.points / a.max - b.points / b.max).slice(0, 3);
+  return (
+    <section className="card">
+      <div className="card-head"><h3>Cómo mejorar tu puntaje</h3><a className="btn link sm" href="#/app/finanzas">Ir a mi plan</a></div>
+      {weak.length ? (
+        <div className="guide">
+          {weak.map((f: { key: string; name: string }) => (
+            <div key={f.key} className="tip tip-warn"><span>💡</span><p><b>{f.name}:</b> {TIPS[f.key]}</p></div>
+          ))}
+        </div>
+      ) : (
+        <div className="tip tip-ok"><span>✅</span><p>¡Excelente! Mantén tus hábitos y sigue registrando tus movimientos.</p></div>
+      )}
     </section>
   );
 }
