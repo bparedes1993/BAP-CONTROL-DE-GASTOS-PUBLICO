@@ -3,12 +3,13 @@ import { engine } from "../lib/engine";
 import { useEngine } from "../lib/hooks";
 import { daysUntil, monthLabel, shiftMonth, thisMonth } from "../lib/format";
 import { Logo } from "./Logo";
+import { plusEnabled } from "../lib/pricing";
 
 const NAV = [
   { path: "/app", label: "Inicio", icon: "◉" },
   { path: "/app/movimientos", label: "Movimientos", icon: "☰" },
   { path: "/app/finanzas", label: "Finanzas", icon: "◆" },
-  { path: "/app/asesor", label: "Asesor IA", icon: "✦" },
+  { path: "/app/asesor", label: plusEnabled() ? "Asesor IA" : "Mi salud", icon: "✦" },
   { path: "/app/reportes", label: "Reportes", icon: "▤" },
   { path: "/app/cuenta", label: "Mi cuenta", icon: "●" },
 ];

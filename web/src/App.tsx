@@ -22,7 +22,7 @@ const TITLES: Record<string, string> = {
   "/app": "Inicio",
   "/app/movimientos": "Movimientos",
   "/app/finanzas": "Finanzas",
-  "/app/asesor": "Mi asesor",
+  "/app/asesor": (window as unknown as { BAP_CLOUD_CONFIG?: { aiAdvisor?: boolean } }).BAP_CLOUD_CONFIG?.aiAdvisor ? "Mi asesor" : "Salud financiera",
   "/app/reportes": "Reportes y respaldos",
   "/app/cuenta": "Mi cuenta",
   "/app/admin": "Administración",
