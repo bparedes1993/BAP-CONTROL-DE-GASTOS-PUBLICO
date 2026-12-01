@@ -5,6 +5,8 @@ export const PRICING = {
   trialDays: 14,
   monthly: 9.9,
   annual: 79,
+  plusMonthly: 19.9,
+  plusAnnual: 169,
 };
 export const annualMonthly = Math.round((PRICING.annual / 12) * 100) / 100;
 export const annualSaving = Math.round((1 - PRICING.annual / (PRICING.monthly * 12)) * 100);

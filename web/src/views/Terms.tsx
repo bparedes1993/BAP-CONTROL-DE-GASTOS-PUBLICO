@@ -17,6 +17,8 @@ export function Terms() {
         <p>Accedes con Google o con un código enviado a tu correo. Eres responsable de mantener el acceso a ese correo. Una misma cuenta puede usarse en varios dispositivos.</p>
         <h2>3. Prueba gratuita y planes</h2>
         <p>Cada correo verificado puede usar una prueba gratuita de {PRICING.trialDays} días. Luego puedes contratar un plan mensual ({pen(PRICING.monthly)}) o anual ({pen(PRICING.annual)}), pagado en soles por Yape, Plin o transferencia. El plan se activa cuando BAP confirma el abono. No hay renovación ni cobro automático. Los precios pueden cambiar para periodos futuros; los periodos ya pagados se respetan.</p>
+        <h2>3.1 BAP Plus y asesor con IA</h2>
+        <p>BAP Plus ({pen(PRICING.plusMonthly)} al mes o {pen(PRICING.plusAnnual)} al año) incluye un asesor que usa inteligencia artificial para explicar tu situación y proponer un plan mensual con base en tus registros. Es orientación educativa: no es asesoría financiera, legal, tributaria ni de inversión, no recomienda productos ni entidades específicas y puede contener errores. Revisa las cifras antes de tomar decisiones. Cada plan tiene un límite mensual de consultas indicado en la app.</p>
         <h2>4. Fin del plan</h2>
         <p>Si tu prueba o plan termina, conservas el acceso de lectura y exportación de tus datos. No borramos tus datos por falta de pago. Puedes eliminar tu cuenta en cualquier momento desde “Mi cuenta”.</p>
         <h2>5. Reembolsos</h2>

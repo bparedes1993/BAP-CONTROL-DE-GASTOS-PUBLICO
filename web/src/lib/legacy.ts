@@ -4,6 +4,7 @@ import "../../../finance-model.js";
 import "../../../sync-client.js";
 import "../../../backup-crypto.js";
 import "../../../xlsx.js";
+import "../../../advisor-model.js";
 import type { Expense, FinanceRecord } from "./types";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -56,6 +57,15 @@ export const Model: FinanceModel = w.BAP_FINANCE_MODEL;
 export const Sync: SyncLib = w.BAP_SYNC;
 export const Backup: BackupLib = w.BAP_BACKUP;
 export const Xlsx: XlsxLib = w.BAP_XLSX;
+
+export interface AdvisorScore { value: number; grade: string; factors: { key: string; name: string; points: number; max: number; note: string }[] }
+export interface AdvisorLib {
+  buildSnapshot: (input: { analysis: any; expenses: Expense[]; period: string; currency: string; model: FinanceModel }) => any;
+  templatePlan: (snapshot: any, monthName: string) => string;
+  unsupportedFigures: (text: string, snapshot: any) => string[];
+  score: (snapshot: any) => AdvisorScore;
+}
+export const Advisor: AdvisorLib = w.BAP_ADVISOR_MODEL;
 
 export interface CloudConfig {
   url?: string;

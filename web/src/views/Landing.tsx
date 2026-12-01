@@ -20,6 +20,7 @@ const FAQ = [
   ["¿Qué pasa con mis datos si no renuevo?", "Nada se borra. Puedes seguir consultando y exportando tus registros; solo se pausa el registro de nuevos movimientos hasta que renueves."],
   ["¿BAP se conecta a mi banco?", "No. BAP nunca te pide claves bancarias. Tú registras tus movimientos (o los escaneas) y BAP organiza todo por ti."],
   ["¿Funciona en iPhone y Android?", "Sí. BAP es una app web instalable: ábrela en tu navegador y elige “Agregar a pantalla de inicio”. También funciona en computadora."],
+  ["¿Qué hace el asesor con IA de BAP Plus?", "Cada mes analiza tus ingresos, gastos y deudas y te entrega un plan claro: cuánto gastar, qué deuda pagar primero, cuánto ahorrar y 3 acciones concretas. Además puedes hacerle preguntas. Las cifras salen de tus propios registros y nunca te recomienda productos financieros específicos."],
   ["¿Puedo cancelar cuando quiera?", "Sí. No hay suscripción automática: cada periodo lo pagas tú. Si no renuevas, simplemente no se cobra nada."],
 ];
 
@@ -96,6 +97,30 @@ export function Landing() {
         </div>
       </section>
 
+      <section className="l-section ai-section">
+        <div className="ai-copy">
+          <span className="eyebrow">✦ NUEVO · BAP PLUS</span>
+          <h2>Tu asesor financiero personal, con inteligencia artificial</h2>
+          <p className="lead">Cada mes revisa tus ingresos, gastos y deudas, y te dice qué hacer: cuánto gastar, qué deuda pagar primero y cuánto ahorrar. Como un asesor, pero a tu ritmo y por menos de S/ 1 al día.</p>
+          <ul className="checks">
+            <li>Puntaje de salud financiera de 0 a 100</li>
+            <li>Plan mensual con montos reales, no consejos genéricos</li>
+            <li>Fecha estimada para salir de deudas y cuánto ahorras en intereses</li>
+            <li>Chat “Pregúntale a BAP”: “¿me alcanza para comprar esto en cuotas?”</li>
+          </ul>
+          <div className="hero-cta">
+            <button className="btn primary lg" onClick={start}>Probarlo gratis</button>
+            <a className="btn ghost lg" href="?demo=1#/app/asesor">Ver ejemplo</a>
+          </div>
+        </div>
+        <div className="ai-visual" aria-hidden="true">
+          <div className="ai-score"><b>72</b><small>Salud financiera · Buena</small></div>
+          <div className="bubble assistant"><b>Tu mes en una frase</b><br />Puedes destinar S/ 1,744 a ahorro y deudas. Abona S/ 1,220 extra a tu Visa y terminas de pagarla 9 meses antes.</div>
+          <div className="bubble user">¿Me alcanza para un celular de S/ 1,500 en cuotas?</div>
+          <div className="bubble assistant">Te alcanza, pero tu Visa cobra 64.5% TEA. Mejor separa S/ 500 al mes y cómpralo al contado en marzo.</div>
+        </div>
+      </section>
+
       <section className="l-section steps-wrap">
         <span className="eyebrow center">ASÍ DE SIMPLE</span>
         <h2 className="center">Empieza en 3 pasos</h2>
@@ -109,7 +134,7 @@ export function Landing() {
       <section className="l-section" id="precios">
         <span className="eyebrow center">PRECIOS CLAROS</span>
         <h2 className="center">Menos que un café al mes</h2>
-        <p className="center muted l-sub">Todas las funciones en todos los planes. Sin cobros automáticos.</p>
+        <p className="center muted l-sub">Control completo en todos los planes; el asesor con IA en Plus. Sin cobros automáticos.</p>
         <div className="pricing">
           <article className="price-card">
             <h3>Prueba gratis</h3>
@@ -123,12 +148,19 @@ export function Landing() {
             <ul><li>Gastos, ingresos y deudas</li><li>Sincronización ilimitada</li><li>Escáner de boletas</li><li>Reportes PDF y Excel</li></ul>
             <button className="btn ghost block" onClick={start}>Elegir mensual</button>
           </article>
-          <article className="price-card featured">
+          <article className="price-card">
             <span className="badge">Ahorra {annualSaving}%</span>
             <h3>Anual</h3>
             <div className="price"><strong>{pen(PRICING.annual)}</strong><span>por año · {pen(annualMonthly)}/mes</span></div>
             <ul><li>Todo lo del plan mensual</li><li>Paga una vez al año</li><li>Soporte prioritario por WhatsApp</li></ul>
-            <button className="btn primary block" onClick={start}>Elegir anual</button>
+            <button className="btn ghost block" onClick={start}>Elegir anual</button>
+          </article>
+          <article className="price-card featured">
+            <span className="badge">✦ Con IA</span>
+            <h3>Plus</h3>
+            <div className="price"><strong>{pen(PRICING.plusMonthly)}</strong><span>por mes · o {pen(PRICING.plusAnnual)} al año</span></div>
+            <ul><li>Todo lo del plan anual</li><li>Asesor financiero con IA</li><li>Plan mensual personalizado</li><li>Chat “Pregúntale a BAP”</li></ul>
+            <button className="btn primary block" onClick={start}>Elegir Plus</button>
           </article>
         </div>
         <p className="center muted small">Pagos en soles con Yape, Plin o transferencia bancaria.</p>
