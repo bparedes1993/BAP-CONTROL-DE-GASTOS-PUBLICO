@@ -1,6 +1,8 @@
-// Despliegue en Cloudflare Workers (recursos estáticos).
-// Build command:  npm ci && npm run build
-// Deploy command: npx wrangler deploy
+// Despliegue en Cloudflare Workers (solo recursos estáticos).
+// dist/ se genera con `npm run build` y se versiona en el repositorio, para que
+// Workers Builds pueda publicar con el comando por defecto (`npx wrangler deploy`)
+// aunque no tenga configurado un comando de compilación.
+// Antes de cada commit que cambie web/, ejecutar: npm run build
 {
   "name": "bap-control-de-gastos-publico",
   "compatibility_date": "2026-11-01",
